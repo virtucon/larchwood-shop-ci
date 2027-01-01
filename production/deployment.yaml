@@ -14,6 +14,6 @@ spec:
     spec:
       containers:
         - name: shop
-          image: ghcr.io/virtucon/larchwood-shop-ci:0000000000000000000000000000000000000000
+          image: ghcr.io/virtucon/larchwood-shop-ci:5678c0418180e2af1a98c9a242465ef286c27f6f
           ports:
             - containerPort: 3000
