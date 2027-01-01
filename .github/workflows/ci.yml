@@ -1,0 +1,9 @@
+name: CI
+on: push
+jobs:
+  deploy:
+    concurrency: one-deploy
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo deploying && sleep 30
+      - run: echo done
