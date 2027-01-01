@@ -1,0 +1,25 @@
+name: CI
+on: push
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          path: deploy
+          repository: ${{ github.repository }}
+          ref: ${{ github.ref_name }}
+      - run: ls
+      - run: |
+          cd deploy
+          sed -i "s|image: .*|image: ghcr.io/virtucon/larchwood-shop-ci:$GITHUB_SHA|" production/deployment.yaml
+          git config user.name larchwood-bot
+          git config user.email bot@larchwood.test
+      - run: git add production/deployment.yaml
+        working-directory: deploy
+      - run: |
+          git -C deploy commit -m "Deploy $GITHUB_SHA"
+          git -C deploy push origin HEAD
