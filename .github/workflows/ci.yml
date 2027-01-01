@@ -1,0 +1,17 @@
+name: CI
+on: push
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ github.repository }}
+          ref: ${{ github.ref_name }}
+      - run: |
+          git config user.name larchwood-bot
+          git config user.email bot@larchwood.test
+          git commit -am "Deploy $GITHUB_SHA"
+          git push
