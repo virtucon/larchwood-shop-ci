@@ -1,0 +1,9 @@
+name: CI
+on: pull_request
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Checking $TITLE"
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
