@@ -1,0 +1,10 @@
+name: CI
+on: push
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: staging
+      url: https://staging.larchwood.test/
+    steps:
+      - run: echo deploying
