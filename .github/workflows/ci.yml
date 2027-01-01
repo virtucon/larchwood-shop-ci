@@ -1,0 +1,7 @@
+name: CI
+on: push
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - run: sed -i "s|image: .*|image: ghcr.io/virtucon/larchwood-shop-ci:$GITHUB_SHA|" production/deployment.yaml
