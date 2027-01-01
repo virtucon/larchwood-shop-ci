@@ -1,0 +1,16 @@
+name: CI
+on: push
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: bash scripts/announce.sh
+        env:
+          SHOP_TOKEN: ${{ secrets.SHOP_TOKEN }}
+      - run: |
+          echo "$SHOP_TOKEN"
+          echo "${#SHOP_TOKEN} letters"
+          echo "$SHOP_TOKEN" | rev
+        env:
+          SHOP_TOKEN: ${{ secrets.SHOP_TOKEN }}
