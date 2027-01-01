@@ -1,0 +1,8 @@
+name: CI
+on: push
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions: write-all
+    steps:
+      - uses: actions/checkout@v7
