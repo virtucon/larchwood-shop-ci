@@ -1,0 +1,11 @@
+name: CI
+on: push
+concurrency:
+  group: overtakes
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo deploying && sleep 30
+      - run: echo done
