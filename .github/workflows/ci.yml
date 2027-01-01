@@ -1,0 +1,8 @@
+name: CI
+on: push
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "The token is ${{ secrets.SHOP_TOKEN }}"
+      - run: echo "[${{ secrets.NOTHING_LIKE_IT }}]"
