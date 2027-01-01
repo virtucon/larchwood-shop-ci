@@ -1,0 +1,12 @@
+name: CI
+on: push
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          repository: octocat/Hello-World
+          path: deploy
+      - run: ls deploy
