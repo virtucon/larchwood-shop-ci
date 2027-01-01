@@ -1,0 +1,10 @@
+name: CI
+on: push
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: bash scripts/announce.sh
+        env:
+          SHOP_TOKEN: in-plain-sight
