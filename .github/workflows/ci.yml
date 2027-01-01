@@ -1,0 +1,15 @@
+name: CI
+on: push
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ github.repository }}
+          ref: ${{ github.ref_name }}
+      - run: |
+          sed -i "s|image: .*|image: ghcr.io/virtucon/larchwood-shop-ci:$GITHUB_SHA|" production/deployment.yaml
+      - run: git commit -am "Deploy"
