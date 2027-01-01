@@ -1,0 +1,22 @@
+name: CI
+on: push
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm ci
+      - name: Check
+        run: |
+          echo one
+          cat missing.txt
+          echo two
+      - run: echo after
+      - if: failure()
+        run: echo it failed
+      - name: Always
+        if: ${{ always() }}
+        run: echo always
