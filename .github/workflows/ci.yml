@@ -1,0 +1,10 @@
+name: CI
+on: push
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
+      - run: docker build -t ghcr.io/virtucon/larchwood-shop-ci:${{ github.sha }} .
+      - run: docker push ghcr.io/virtucon/larchwood-shop-ci:${{ github.sha }}
