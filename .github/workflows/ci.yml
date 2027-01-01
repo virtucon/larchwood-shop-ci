@@ -1,0 +1,12 @@
+name: CI
+on: push
+jobs:
+  hello:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Hello from the pipeline"
+      - name: Look around
+        run: |
+          pwd
+          ls
+          node --version
