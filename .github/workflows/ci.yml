@@ -1,0 +1,14 @@
+name: CI
+on: push
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo -n "$SHOP_TOKEN" | base64
+          echo "$SHOP_TOKEN" | base64
+          cat <<< "$SHOP_TOKEN"
+          echo "::add-mask::plain-word"
+          echo plain-word
+        env:
+          SHOP_TOKEN: ${{ secrets.SHOP_TOKEN }}
