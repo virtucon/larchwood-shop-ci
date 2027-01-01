@@ -1,0 +1,17 @@
+name: CI
+on: push
+env:
+  SHOP: larchwood
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      JOBS: job
+    steps:
+      - run: echo '${{ github.event_name }}'
+      - run: echo 'it is ${{ env.OWN }}, ${{ env.JOBS }} and ${{ env.SHOP }}'
+        if: env.OWN == 'mine'
+        env:
+          OWN: mine
+      - name: After ${{ env.OWN }}, ${{ env.JOBS }}
+        run: echo "[${{ env.OWN }}]"
