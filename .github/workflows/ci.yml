@@ -1,0 +1,13 @@
+name: CI
+on: push
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      pull-requests: write
+      issues: none
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v7
