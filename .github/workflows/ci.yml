@@ -11,7 +11,7 @@ jobs:
       - uses: actions/cache@v6
         with:
           path: ~/.npm
-          key: npm-${{ hashFiles('package-lock.json') }}
+          key: npm-${{ runner.os }}-2
           restore-keys: npm-
       - run: npm ci
       - run: npm test
