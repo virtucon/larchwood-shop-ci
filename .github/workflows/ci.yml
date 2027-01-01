@@ -1,0 +1,28 @@
+name: CI
+on: push
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ github.repository }}
+          ref: ${{ github.ref_name }}
+      - run: cat production/deployment.yaml
+      - run: |
+          sed -i "s|image: .*|image: ghcr.io/virtucon/larchwood-shop-ci:$GITHUB_SHA|" production/deployment.yaml
+      - run: |
+          git status
+          git diff
+      - run: |
+          git config user.name larchwood-bot
+          git config user.email bot@larchwood.test
+          git commit -am "Deploy $GITHUB_SHA"
+          git push
+      - run: |
+          git diff --quiet && echo "nothing has changed"
+          git commit -am "Deploy it again" || echo "nothing to deploy"
+          git push
+          git status --short
