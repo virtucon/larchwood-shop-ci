@@ -1,0 +1,17 @@
+{
+  "name": "larchwood-shop",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "esbuild src/server.js --bundle --platform=node --outfile=dist/server.js",
+    "start": "node src/server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "pg": "8.16.3",
+    "redis": "5.8.2"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.9"
+  }
+}
