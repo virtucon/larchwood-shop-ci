@@ -1,0 +1,15 @@
+name: CI
+on: push
+jobs:
+  version:
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.pick.outputs.tag }}
+    steps:
+      - id: pick
+        run: echo "tag=v${{ github.run_attempt }}" >> "$GITHUB_OUTPUT"
+  use:
+    needs: version
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "${{ needs.version.outputs.tag }}"
